@@ -1,64 +1,69 @@
-# JioSaavn API
+<div align="center">
 
-![GitHub License](https://img.shields.io/github/license/sumitkolhe/jiosaavn-api)
-![GitHub Release](https://img.shields.io/github/v/release/sumitkolhe/jiosaavn-api)
+# 🎵 JioSaavn API
 
-An Unofficial API for downloading high-quality songs, albums, playlists, and more from [JioSaavn](https://jiosaavn.com).
+**Unofficial TypeScript API for searching and streaming metadata for songs, albums, playlists, and artists from JioSaavn.**
 
-## 📚 Documentation
+[![MIT License](https://img.shields.io/badge/License-MIT-2EA44F?style=for-the-badge)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Bun](https://img.shields.io/badge/Runtime-Bun_%2F_Node_20%2B-000000?style=for-the-badge&logo=bun&logoColor=white)](https://bun.sh/)
+[![Upstream](https://img.shields.io/badge/Upstream-sumitkolhe%2Fjiosaavn--api-6E7681?style=for-the-badge&logo=github)](https://github.com/sumitkolhe/jiosaavn-api)
 
-Check out the [API documentation](https://saavn.dev/docs) for detailed information on how to use the API.
+[Documentation](https://saavn.dev/docs) · [Architecture](#architecture) · [Run Locally](#running-locally) · [Deploy](#deploying-your-own-instance)
 
-## 📰 Changelog
+<br>
 
-For a detailed list of changes, see the [CHANGELOG](CHANGELOG.md).
+<img src="assets/preview.jpg" width="760" alt="JioSaavn API Preview">
 
-## 🔌 Running Locally
+</div>
 
-1. Clone the repository:
+> **Attribution:** Hosted copy/mirror based on the open-source [`sumitkolhe/jiosaavn-api`](https://github.com/sumitkolhe/jiosaavn-api) project (MIT License).
 
-   ```sh
-   git clone https://github.com/sumitkolhe/jiosaavn-api
-   cd jiosaavn-api
-   ```
+---
 
-### Using Docker
+## Architecture
 
-```sh
+```mermaid
+flowchart LR
+    C["Client App (Web / Mobile)"] --> API["JioSaavn API (Bun / Workers / Vercel)"]
+    API --> UP["JioSaavn Endpoints"]
+    UP --> RES["Normalized JSON Metadata & Stream URLs"]
+    RES --> C
+```
+
+## Running Locally
+
+> [!NOTE]
+> Requires **Bun 1.0.29+** or **Node.js v20+**.
+
+```bash
+git clone https://github.com/himanshudev28/jiosaavn-api.git
+cd jiosaavn-api
+bun install
+bun run dev
+```
+
+<details>
+<summary><b>Run with Docker</b></summary>
+
+```bash
 docker-compose up
 ```
 
-OR
+</details>
 
-### Manually
+<details id="deploying-your-own-instance">
+<summary><b>One-click cloud deployment (Cloudflare Workers / Vercel)</b></summary>
 
-> [!NOTE]
-> You need `Bun(1.0.29+)` or `Node.js(v20+)`
+- **Cloudflare Workers:** [![Deploy with Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/sumitkolhe/jiosaavn-api)
+- **Vercel:** [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sumitkolhe/jiosaavn-api)
 
-2. Install the required dependencies:
+</details>
 
-   ```sh
-   bun install
-   ```
+---
 
-3. Launch the development server:
+## Links
 
-   ```sh
-   bun run dev
-   ```
-
-## ☁️ Deploying Your Own Instance
-
-JioSaavn API can be deployed to either Cloudflare Workers or Vercel. Below are the instructions for deploying to each platform.
-
-### Cloudflare Workers
-
-[![Deploy with Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/sumitkolhe/jiosaavn-api)
-
-### Vercel
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/sumitkolhe/jiosaavn-api)
-
-## 📜 License
-
-This project is distributed under the [MIT License](https://opensource.org/licenses/MIT). For more information, see the [LICENSE](LICENSE) file included in this repository.
+- 📚 **API Documentation:** [saavn.dev/docs](https://saavn.dev/docs)
+- 📰 **Changelog:** [CHANGELOG.md](CHANGELOG.md)
+- 📜 **License:** [MIT License](LICENSE)
